@@ -1,0 +1,20 @@
+{
+  "name": "stock_metrics",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "docsify serve . --port 3000",
+    "docs": "docsify serve . --port 3000",
+    "dev": "docsify serve . --port 3000 --open",
+    "build": "docsify generate .",
+    "preview": "docsify serve . --port 3001"
+  },
+  "dependencies": {
+    "docsify-cli": "^4.4.4",
+    "prismjs": "^1.30.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
