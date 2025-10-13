@@ -8,41 +8,20 @@ This documentation provides detailed explanations of various stock market metric
 
 ## Categories
 
-### Financial Ratios
-Essential ratios for analyzing a company's financial health and performance.
+This documentation covers comprehensive stock market metrics organized into the following categories (see sidebar for detailed navigation):
 
-### Technical Indicators
-Technical analysis tools for identifying market trends and trading opportunities.
-
-### Valuation Metrics
-Methods for determining the intrinsic value of stocks and comparing them to market prices.
-
-### Growth Metrics
-Measures of company growth rates and future potential.
-
-### Balance Sheet Analysis
-Key balance sheet items and their significance in financial analysis.
-
-### Income Statement Analysis
-Understanding revenue, expenses, and profitability metrics.
-
-### Ownership & Holdings
-Analysis of shareholder structure and institutional ownership.
-
-### Price & Volume Analysis
-Price movements, volume patterns, and market behavior indicators.
-
-### Analyst Ratings
-Understanding analyst recommendations and price targets.
-
-### ETF Metrics
-Specialized metrics for Exchange-Traded Fund analysis.
-
-### Futures & Options
-Derivatives-specific metrics and analysis tools.
-
-### TickerTape Special
-Unique metrics and rankings from TickerTape platform.
+- **Financial Ratios** - Essential ratios for analyzing financial health
+- **Technical Indicators** - Tools for identifying market trends  
+- **Valuation Metrics** - Methods for determining stock value
+- **Growth Metrics** - Measures of company growth rates
+- **Balance Sheet Analysis** - Key balance sheet items
+- **Income Statement Analysis** - Revenue and profitability metrics
+- **Ownership & Holdings** - Shareholder structure analysis
+- **Price & Volume Analysis** - Price movements and volume patterns
+- **Analyst Ratings** - Analyst recommendations and targets
+- **ETF Metrics** - Exchange-Traded Fund analysis
+- **Futures & Options** - Derivatives-specific metrics
+- **TickerTape Special** - Unique platform metrics
 
 ## Getting Started
 

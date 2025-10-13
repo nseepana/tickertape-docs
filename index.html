@@ -17,7 +17,7 @@
       repo: '',
       loadSidebar: true,
       loadNavbar: true,
-      subMaxLevel: 3,
+      subMaxLevel: 1,
       search: {
         maxAge: 86400000,
         paths: 'auto',
@@ -47,10 +47,12 @@
       mergeNavbar: true,
       formatUpdated: '{MM}/{DD} {HH}:{mm}',
       notFoundPage: true,
-      relativePath: true,
+      relativePath: false,
       alias: {
         '/.*/_sidebar.md': '/_sidebar.md'
-      }
+      },
+      auto2top: true,
+      coverpage: false
     }
   </script>
   <!-- Docsify v4 -->
