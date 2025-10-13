@@ -1,4 +1,4 @@
-<!-- * [Home](README.md)
+* [Home](README.md)
 * [Financial Ratios](financial_ratios/)
 * [Technical Indicators](technical_indicators/)
 * [Valuation](valuation/)
@@ -10,4 +10,4 @@
 * [Analyst Ratings](analyst_ratings/)
 * [ETF Metrics](etf_metrics/)
 * [Futures & Options](futures_options/)
-* [TickerTape Special](tickertape_special/) -->
+* [TickerTape Special](tickertape_special/)
