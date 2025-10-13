@@ -82,5 +82,3 @@ Different industries have different typical quick ratios:
 6. **Consider seasonal business patterns**
 
 ---
-
-*Last updated: {{date}}*

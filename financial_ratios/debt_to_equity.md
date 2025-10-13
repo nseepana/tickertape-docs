@@ -51,7 +51,15 @@ Debt to Equity Ratio = Total Debt / Total Shareholders' Equity
 Debt to Equity Ratio = ₹500 crore / ₹1,000 crore = 0.5
 ```
 
-**Interpretation:** Company XYZ has a moderate leverage ratio of 0.5, meaning it uses 50% debt and 50% equity to finance its assets.
+**Interpretation:**  
+A D/E ratio of 0.5 means that for every ₹1 of equity, Company XYZ has ₹0.50 in debt. It does **not** mean the company is financed with 50% debt and 50% equity.
+
+To find the actual capital structure percentages:
+- **Total Capital = Total Debt + Total Equity = ₹500 crore + ₹1,000 crore = ₹1,500 crore**
+- **Debt Percentage = ₹500 crore / ₹1,500 crore ≈ 33.3%**
+- **Equity Percentage = ₹1,000 crore / ₹1,500 crore ≈ 66.7%**
+
+So, Company XYZ’s assets are financed by approximately **33.3% debt** and **66.7% equity**.
 
 ## Advantages
 - **Risk Assessment**: Helps evaluate financial risk and solvency
