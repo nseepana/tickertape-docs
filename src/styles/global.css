@@ -18,7 +18,6 @@
   --shadow: 0 1px 2px rgba(16, 24, 32, 0.05), 0 16px 40px rgba(16, 24, 32, 0.08);
   --topbar: rgba(245, 246, 248, 0.88);
   --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
-  --display: "Crispy", "IBM Plex Sans", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --weight-bold: 500;
   --topbar-h: 64px;
@@ -45,14 +44,6 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.4);
   --topbar: rgba(13, 16, 20, 0.86);
   color-scheme: dark;
-}
-
-@font-face {
-  font-family: Crispy;
-  src: url("/fonts/Crispy.woff2") format("woff2");
-  font-weight: 100 500;
-  font-style: normal;
-  font-display: swap;
 }
 
 * { box-sizing: border-box; }
@@ -133,10 +124,8 @@ img { max-width: 100%; }
   gap: 9px;
   color: var(--ink);
   text-decoration: none;
-  font-family: var(--display);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100;
-  letter-spacing: 0;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.015em;
   min-width: 0;
 }
 
@@ -412,11 +401,10 @@ img { max-width: 100%; }
 .body-section > h2,
 .q-title,
 .prose h2 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-variation-settings: "wdth" 100;
-  letter-spacing: 0;
-  line-height: 1.3;
+  font-family: var(--sans);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
   color: var(--ink);
 }
 
