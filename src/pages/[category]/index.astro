@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import MetricRows from '../../components/MetricRows.astro';
+import { getCatalog, getCategory } from '../../lib/catalog';
+import { dek } from '../../lib/markdown';
+import { categoryBlurbs } from '../../lib/questions';
+
+export function getStaticPaths() {
+  return getCatalog().categories.map((category) => ({
+    params: { category: category.id },
+  }));
+}
+
+const category = getCategory(Astro.params.category ?? '');
+const blurb = categoryBlurbs[category.id] || '';
+---
+
+<Base title={category.title} description={blurb} wide>
+  <p class="kicker">{category.metrics.length} metrics</p>
+  <h1 class="page-title">{category.title}</h1>
+  {blurb && <p class="lede">{blurb}</p>}
+  <div class="stack">
+    <MetricRows
+      items={category.metrics.map((metric) => ({
+        href: metric.href,
+        title: metric.title,
+        definition: dek(metric.plainDefinition, 180),
+      }))}
+    />
+  </div>
+</Base>

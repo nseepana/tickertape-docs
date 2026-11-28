@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import MetricView from '../../components/MetricView.astro';
+import { getCatalog, getMetric } from '../../lib/catalog';
+import { dek } from '../../lib/markdown';
+
+export function getStaticPaths() {
+  return getCatalog().metrics.map((metric) => ({
+    params: { category: metric.category, slug: metric.slug },
+  }));
+}
+
+const metric = getMetric(Astro.params.category ?? '', Astro.params.slug ?? '');
+---
+
+<Base title={metric.title} description={dek(metric.plainDefinition, 170)}>
+  <MetricView metric={metric} />
+</Base>

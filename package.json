@@ -1,20 +1,21 @@
 {
-  "name": "stock_metrics",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "tickertape-docs",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tickertape metrics reference for Indian stock fundamentals",
   "scripts": {
-    "start": "docsify serve . --port 3000",
-    "docs": "docsify serve . --port 3000",
-    "dev": "docsify serve . --port 3000 --open",
-    "build": "echo 'Docsify site ready for deployment'",
-    "preview": "docsify serve . --port 3001"
+    "dev": "astro dev --port 3000 --host",
+    "start": "astro dev --port 3000 --host",
+    "build": "astro build",
+    "preview": "astro preview --port 3001 --host",
+    "check": "astro build && node scripts/check-dist.mjs"
   },
   "dependencies": {
-    "docsify-cli": "^4.4.4",
-    "prismjs": "^1.30.0"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/ibm-plex-sans": "^5.2.6",
+    "@fontsource/ibm-plex-serif": "^5.2.6",
+    "astro": "^5.16.0",
+    "marked": "^16.4.0"
+  }
 }

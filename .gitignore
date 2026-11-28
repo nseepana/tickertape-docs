@@ -20,6 +20,9 @@ jspm_packages/
 .idea/
 .vscode/
 
+# Astro
+.astro/
+
 # Docsify cache/output (if any in the future)
 .cache/
 docs-dist/

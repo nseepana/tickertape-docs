@@ -1,0 +1,40 @@
+---
+import type { Category } from '../lib/catalog';
+
+interface Props {
+  categories: Category[];
+  current: string;
+}
+
+const { categories, current } = Astro.props;
+---
+
+<aside id="sidebar" class="sidebar">
+  <a class="nav-home" href="/" aria-current={current === '/' ? 'page' : undefined}>All metrics</a>
+  {categories.map((category) => {
+    const open = current === category.href || current.startsWith(`${category.href}/`);
+    return (
+      <details class="nav-group" open={open}>
+        <summary>
+          <a class="nav-cat" href={category.href} aria-current={current === category.href ? 'page' : undefined}>
+            {category.title}
+          </a>
+          <span class="nav-count">{category.metrics.length}</span>
+          <svg class="chev" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M5 3.2 9 7 5 10.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <ul class="nav-links">
+          {category.metrics.map((metric) => (
+            <li>
+              <a href={metric.href} aria-current={current === metric.href ? 'page' : undefined}>
+                {metric.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  })}
+  <p class="side-foot"><a href="/setup">How this guide is built</a></p>
+</aside>

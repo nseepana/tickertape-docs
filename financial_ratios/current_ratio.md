@@ -68,8 +68,8 @@ Different industries have different typical current ratios:
 ## Related Metrics
 
 - [Quick Ratio](quick_ratio.md) - More conservative liquidity measure
-- [Cash Ratio](cash_ratio.md) - Most conservative liquidity measure
-- [Working Capital](working_capital.md) - Absolute liquidity measure
+- Cash ratio — most conservative liquidity measure (cash and equivalents divided by current liabilities)
+- [Working Capital](../balance_sheet/working_capital.md) - Absolute liquidity measure
 
 ## Best Practices
 

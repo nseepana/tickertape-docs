@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import MetricRows from '../components/MetricRows.astro';
+import { getCatalog } from '../lib/catalog';
+import { dek } from '../lib/markdown';
+import { categoryBlurbs, moreCategories, questionGroups } from '../lib/questions';
+
+const { categories, metrics } = getCatalog();
+const groups = questionGroups(metrics);
+const more = moreCategories(categories);
+const description =
+  'Definitions, formulas, and rupee-crore examples for Indian stock fundamentals: valuation, financials, ownership, and Tickertape scores.';
+---
+
+<Base title="Tickertape Docs" description={description} wide>
+  <header class="hero">
+    <p class="kicker">Indian stock fundamentals</p>
+    <h1>Metrics for Indian stocks</h1>
+    <p class="lede">
+      What each number on Tickertape means, how it is calculated, and a worked example in rupees and crores.
+      {metrics.length} metrics, grouped by the question they answer.
+    </p>
+  </header>
+
+  <div class="q-grid">
+    {groups.map((group) => (
+      <a class="q-card" href={`#${group.id}`}>
+        <span class="q-index">{group.index}</span>
+        <span class="q-title">{group.title}</span>
+        <p>{group.summary}</p>
+        <span class="q-count">{group.metrics.length} metrics</span>
+      </a>
+    ))}
+  </div>
+
+  {groups.map((group) => (
+    <section class="group" id={group.id}>
+      <h2>{group.title}</h2>
+      <p class="summary">{group.summary}</p>
+      <MetricRows
+        items={group.metrics.map((metric) => ({
+          href: metric.href,
+          title: metric.title,
+          definition: dek(metric.plainDefinition, 160),
+        }))}
+      />
+    </section>
+  ))}
+
+  <section class="group" id="q-more">
+    <p class="group-kicker">Also in the library</p>
+    <h2>Price, charts, and scores</h2>
+    <p class="summary">
+      Price behavior, technical indicators, analyst views, ETFs, futures and options, and Tickertape’s own ranks.
+    </p>
+  </section>
+
+  {more.map((category) => (
+    <section class="group" id={category.id}>
+      <p class="group-kicker">{category.metrics.length} metrics</p>
+      <h2><a href={category.href}>{category.title}</a></h2>
+      <p class="summary">{categoryBlurbs[category.id]}</p>
+      <MetricRows
+        items={category.metrics.map((metric) => ({
+          href: metric.href,
+          title: metric.title,
+          definition: dek(metric.plainDefinition, 160),
+        }))}
+      />
+    </section>
+  ))}
+</Base>

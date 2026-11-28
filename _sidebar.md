@@ -28,6 +28,7 @@
 
 ## Valuation Metrics
 * [Price to Sales (P/S)](valuation/ps_ratio.md)
+* [Price / Sales](valuation/price_sales.md)
 * [Price to Sales vs Sector](valuation/ps_premium_vs_sector.md)
 * [TTM P/E Ratio](valuation/ttm_pe_ratio.md)
 * [Forward P/E Ratio](valuation/forward_pe_ratio.md)

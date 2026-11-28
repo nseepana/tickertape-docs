@@ -1,0 +1,104 @@
+---
+import type { Metric } from '../lib/catalog';
+
+interface Props {
+  metric: Metric;
+}
+
+const { metric } = Astro.props;
+const panels = [
+  metric.formula ? 'formula' : null,
+  metric.exampleHtml ? 'example' : null,
+].filter(Boolean);
+---
+
+<article>
+  <p class="crumb">
+    <a href={`/${metric.category}`}>{metric.categoryTitle}</a>
+    <span aria-hidden="true">/</span>
+    <span>{metric.title}</span>
+  </p>
+  <h1 class="metric-title">{metric.title}</h1>
+
+  {metric.definitionHtml && (
+    <section class="block">
+      <h2 class="label">Definition</h2>
+      <div class="prose" set:html={metric.definitionHtml} />
+    </section>
+  )}
+
+  {panels.length > 0 && (
+    <div class:list={['pair', { single: panels.length === 1 }]}>
+      {metric.formula && (
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="label">Formula</h2>
+            <button type="button" class="copy" data-copy={metric.formula.source}>Copy</button>
+          </div>
+          <div class="formula" data-formula-type={metric.formula.type}>
+            {metric.formula.type === 'fraction' ? (
+              <div class="fraction-row">
+                {metric.formula.lhs && (
+                  <span class="lhs">{metric.formula.lhs}<span class="eq">=</span></span>
+                )}
+                <span class="frac">
+                  <span class="num">{metric.formula.numerator}</span>
+                  <span class="bar"></span>
+                  <span class="den">{metric.formula.denominator}</span>
+                </span>
+                {metric.formula.suffix && <span class="suffix">{metric.formula.suffix}</span>}
+              </div>
+            ) : (
+              <p class="formula-plain">{metric.formula.text}</p>
+            )}
+          </div>
+        </section>
+      )}
+      {metric.exampleHtml && (
+        <section class="panel">
+          <h2 class="label">Example</h2>
+          <div class="prose" set:html={metric.exampleHtml} />
+        </section>
+      )}
+    </div>
+  )}
+
+  {metric.interpretationHtml && (
+    <section class="callout">
+      <h2 class="label">Interpretation</h2>
+      <div class="prose" set:html={metric.interpretationHtml} />
+    </section>
+  )}
+
+  {metric.body.length > 1 && (
+    <nav class="toc" aria-label="On this page">
+      {metric.body.map((section) => (
+        <a href={`#${section.id}`}>{section.title}</a>
+      ))}
+    </nav>
+  )}
+
+  {metric.body.map((section) => (
+    <section class="body-section" id={section.id}>
+      <h2>{section.title}</h2>
+      <div class="prose" set:html={section.html} />
+    </section>
+  ))}
+
+  {(metric.prev || metric.next) && (
+    <nav class="pager" aria-label="Adjacent metrics">
+      {metric.prev ? (
+        <a href={metric.prev.href}>
+          <span class="dir">Previous</span>
+          <span class="name">{metric.prev.title}</span>
+        </a>
+      ) : <span></span>}
+      {metric.next && (
+        <a class="next" href={metric.next.href}>
+          <span class="dir">Next</span>
+          <span class="name">{metric.next.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
+</article>
