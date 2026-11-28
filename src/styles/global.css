@@ -18,8 +18,9 @@
   --shadow: 0 1px 2px rgba(16, 24, 32, 0.05), 0 16px 40px rgba(16, 24, 32, 0.08);
   --topbar: rgba(245, 246, 248, 0.88);
   --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
-  --serif: "IBM Plex Serif", Georgia, serif;
+  --display: "Crispy", "IBM Plex Sans", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --weight-bold: 500;
   --topbar-h: 64px;
   color-scheme: light;
 }
@@ -46,6 +47,14 @@
   color-scheme: dark;
 }
 
+@font-face {
+  font-family: Crispy;
+  src: url("/fonts/Crispy.woff2") format("woff2");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -56,8 +65,12 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.5;
+  font-weight: 400;
+  line-height: 1.65;
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection { background: var(--accent-soft); color: var(--ink); }
@@ -120,14 +133,20 @@ img { max-width: 100%; }
   gap: 9px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
   min-width: 0;
 }
 
 .brand svg { display: block; flex: none; }
 
-.brand-docs { color: var(--muted); font-weight: 500; }
+.brand-docs {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--muted);
+}
 
 .search-form {
   grid-area: search;
@@ -218,7 +237,7 @@ img { max-width: 100%; }
 .suggest a[aria-selected="true"],
 .suggest a:hover { background: var(--accent-soft); }
 
-.suggest .s-title { font-weight: 600; color: var(--ink); }
+.suggest .s-title { font-weight: var(--weight-bold); color: var(--ink); }
 
 .suggest .s-meta { color: var(--muted); font-size: 0.78rem; }
 
@@ -282,7 +301,7 @@ img { max-width: 100%; }
   border-radius: 8px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   font-size: 0.92rem;
 }
 
@@ -311,7 +330,7 @@ img { max-width: 100%; }
   min-width: 0;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   font-size: 0.9rem;
 }
 
@@ -341,12 +360,12 @@ img { max-width: 100%; }
 
 .nav-links a {
   display: block;
-  padding: 5px 8px;
+  padding: 7px 8px;
   border-radius: 6px;
   text-decoration: none;
   color: var(--ink-soft);
   font-size: 0.88rem;
-  line-height: 1.35;
+  line-height: 1.55;
 }
 
 .nav-links a:hover { background: var(--bg-sunken); color: var(--ink); }
@@ -354,7 +373,7 @@ img { max-width: 100%; }
 .nav-links a[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent-ink);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
 }
 
 .side-foot {
@@ -378,7 +397,7 @@ img { max-width: 100%; }
 
 .kicker {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -390,11 +409,14 @@ img { max-width: 100%; }
 .metric-title,
 .group h2,
 .prose h1,
-.body-section > h2 {
-  font-family: var(--serif);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+.body-section > h2,
+.q-title,
+.prose h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
+  line-height: 1.3;
   color: var(--ink);
 }
 
@@ -407,7 +429,7 @@ img { max-width: 100%; }
 .summary {
   color: var(--ink-soft);
   font-size: 1.075rem;
-  line-height: 1.55;
+  line-height: 1.7;
   max-width: 46rem;
 }
 
@@ -447,19 +469,14 @@ img { max-width: 100%; }
 
 .q-title {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.28rem;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--ink);
+  font-size: 1.35rem;
 }
 
 .q-card p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 .q-count {
@@ -467,7 +484,7 @@ img { max-width: 100%; }
   padding-top: 12px;
   font-size: 0.8rem;
   color: var(--accent-ink);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
 }
 
 .group { margin-top: 46px; scroll-margin-top: calc(var(--topbar-h) + 16px); }
@@ -486,7 +503,7 @@ img { max-width: 100%; }
   margin: 0 0 4px;
   color: var(--faint);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -496,9 +513,9 @@ img { max-width: 100%; }
 .metric-row {
   display: grid;
   grid-template-columns: minmax(150px, 250px) minmax(0, 1fr);
-  gap: 6px 28px;
+  gap: 8px 28px;
   align-items: baseline;
-  padding: 11px 8px;
+  padding: 14px 8px;
   border-top: 1px solid var(--line);
   text-decoration: none;
   color: inherit;
@@ -509,11 +526,11 @@ img { max-width: 100%; }
 
 .metric-row:hover { background: var(--bg-sunken); }
 
-.metric-row-title { font-weight: 600; color: var(--ink); }
+.metric-row-title { font-weight: var(--weight-bold); color: var(--ink); }
 
 .metric-row:hover .metric-row-title { color: var(--accent-ink); }
 
-.metric-row-def { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.metric-row-def { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
 
 .crumb {
   display: flex;
@@ -536,7 +553,7 @@ img { max-width: 100%; }
 .label {
   font-family: var(--sans);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -581,7 +598,7 @@ img { max-width: 100%; }
 .copy {
   font: inherit;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
@@ -609,7 +626,7 @@ img { max-width: 100%; }
   gap: 0.7rem;
   flex-wrap: wrap;
   font-size: 1.05rem;
-  line-height: 1.35;
+  line-height: 1.55;
   color: var(--ink);
   text-align: center;
 }
@@ -640,36 +657,41 @@ img { max-width: 100%; }
   margin: 0;
   text-align: center;
   font-size: 1.08rem;
-  line-height: 1.45;
+  line-height: 1.6;
   color: var(--ink);
 }
 
 .body-section { margin-top: 34px; scroll-margin-top: calc(var(--topbar-h) + 16px); }
 
-.body-section > h2 { font-size: 1.45rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+.body-section > h2 { font-size: 1.45rem; margin: 0 0 10px; }
 
-.prose { font-size: 1rem; line-height: 1.65; color: var(--ink-soft); overflow-x: auto; }
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+}
 
 .prose > :first-child { margin-top: 0; }
 
 .prose > :last-child { margin-bottom: 0; }
 
-.prose p { margin: 0.7em 0; }
+.prose p { margin: 1em 0; }
 
 .prose ul,
-.prose ol { margin: 0.6em 0; padding-left: 1.25em; }
+.prose ol { margin: 1em 0; padding-left: 1.25em; }
 
-.prose li { margin: 0.25em 0; }
+.prose li { margin: 0.45em 0; }
 
 .prose li::marker { color: var(--faint); }
 
 .prose a { text-underline-offset: 2px; }
 
-.prose strong { color: var(--ink); font-weight: 600; }
+.prose strong { color: var(--ink); font-weight: var(--weight-bold); }
 
-.prose h1 { font-size: 2.2rem; margin: 0 0 0.6em; }
+.prose h1 { font-size: 2.2rem; margin: 0 0 0.75em; }
 
-.prose h2 { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); margin: 1.4em 0 0.4em; letter-spacing: -0.02em; }
+.prose h2 { font-size: 1.4rem; margin: 1.6em 0 0.5em; }
 
 .prose h3 { font-size: 1.05rem; margin: 1.1em 0 0.3em; color: var(--ink); }
 
@@ -711,7 +733,7 @@ img { max-width: 100%; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
 }
 
 .toc {
@@ -763,10 +785,10 @@ img { max-width: 100%; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: var(--weight-bold);
 }
 
-.pager .name { font-weight: 600; color: var(--ink); }
+.pager .name { font-weight: var(--weight-bold); color: var(--ink); }
 
 .empty { color: var(--muted); }
 
